@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Paper To-Do App</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <nav class="sidebar">
+    <div class="nav-item active" data-section="home">📝</div>
+    
+    <div class="nav-item" data-section="progress">📊</div>
+    <div class="nav-item" data-section="settings">⚙️</div>
+  </nav>
+
+  <main class="content">
+    <div class="section" id="home-section">
+      <div class="paper">
+        <div class="staple"></div>
+        <h1>My To-Do List <span class="home-task-counter"></span></h1>
+        <div class="tasks">
+          <!-- Tasks will be loaded here by script.js -->
+        </div>
+      </div>
+    </div>
+    
+    <div class="section hidden" id="progress-section">
+      <div class="paper">
+        <h1>Progress</h1>
+        <div id="calendar-grid-container"></div>
+      </div>
+    </div>
+    <div class="section hidden" id="settings-section">
+      <div class="paper">
+        <h1>Settings</h1>
+        <!-- Settings options will be shown here -->
+      </div>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
