@@ -1,21 +1,104 @@
+/* ==========================================================================
+   #BASE STYLES
+   ========================================================================== */
+
+/**
+ * 1. Set up CSS variables for theming
+ * 2. Basic document styling
+ */
+:root {
+  /* Theme colors */
+  --bg-color: #f5f5f5;
+  --text-color: #333;
+  --sidebar-bg: #f5f5f5;
+  --paper-bg: #fff;
+  --shadow-color: rgba(0, 0, 0, 0.1);
+  --border-color: #ddd;
+}
+
 body {
-  background-color: #f5f5f5;
-  background-image: url('https://www.transparenttextures.com/patterns/paper.png');
+  background-color: var(--bg-color);
+  background-image: var(--paper-texture, url('https://www.transparenttextures.com/patterns/paper.png'));
   min-height: 100vh;
   margin: 0;
   font-family: 'Caveat', cursive;
+  color: var(--text-color);
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* ==========================================================================
+   #THEMES
+   ========================================================================== */
+
+/* Dark Mode Theme
+   ========================================================================== */
+body.dark-mode {
+  --bg-color: #1a1a1a;
+  --text-color: #f0f0f0;
+  --sidebar-bg: #2d2d2d;
+  --paper-bg: #333;
+  --shadow-color: rgba(0, 0, 0, 0.3);
+  --border-color: #444;
+  color-scheme: dark;
+}
+
+/* Paper Textures
+   ========================================================================== */
+body.texture-plain {
+  --paper-texture: none;
+}
+
+body.texture-lined {
+  --paper-texture: url('https://www.transparenttextures.com/patterns/lined-paper.png');
+}
+
+body.texture-grid {
+  --paper-texture: url('https://www.transparenttextures.com/patterns/grid-me.png');
+}
+
+body.texture-dotted {
+  --paper-texture: url('https://www.transparenttextures.com/patterns/dotnoise-light-grey.png');
+}
+
+/* ==========================================================================
+   #LAYOUT
+   ========================================================================== */
+
+/**
+ * Main layout container
+ */
+.content {
+  margin-left: 60px; /* Same as sidebar width */
+  padding: 20px;
+  width: calc(100% - 100px);
+}
+
+.section {
+  display: block;
+}
+
+.hidden {
+  display: none;
+}
+
+/* ==========================================================================
+   #COMPONENTS
+   ========================================================================== */
+
+/**
+ * Sidebar Navigation
+ */
 .sidebar {
   width: 60px;
-  background: #f5f5f5;
+  background: var(--sidebar-bg);
   position: fixed;
   left: 0;
   top: 0;
   height: 100vh;
   padding-top: 20px;
-  box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+  box-shadow: 2px 0 5px var(--shadow-color);
   z-index: 100;
+  transition: background-color 0.3s ease;
 }
 
 .nav-item {
@@ -41,53 +124,260 @@ body {
   vertical-align: middle;
 }
 
+/* ==========================================================================
+   #COMPONENTS (continued)
+   ========================================================================== */
+
+/**
+ * Settings Panel
+ * 1. Settings option container
+ * 2. Toggle switch component
+ * 3. Texture selector dropdown
+ */
+
+/* Settings Option
+   ========================================================================== */
+.settings-option {
+  display: flex;
+  align-items: center;
+  margin: 20px 0;
+  padding: 10px;
+  border-radius: 8px;
+  transition: background-color 0.2s;
+}
+
+.settings-option:hover {
+  background-color: rgba(0, 0, 0, 0.05);
+}
+
+.dark-mode .settings-option:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+}
+
+.settings-label {
+  margin-left: 15px;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+/* Toggle Switch Component
+   ========================================================================== */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 24px;
+}
+
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+/* Slider (the toggle switch) */
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: .4s;
+  border-radius: 24px;
+}
+
+/* Slider thumb */
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 16px;
+  width: 16px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+  border-radius: 50%;
+}
+
+/* Toggle states */
+input:checked + .slider {
+  background-color: #2196F3;
+}
+
+input:focus + .slider {
+  box-shadow: 0 0 1px #2196F3;
+}
+
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+
+/* Texture Selector
+   ========================================================================== */
+.texture-selector {
+  margin-left: 15px;
+  padding: 5px 10px;
+  border-radius: 4px;
+  border: 1px solid var(--border-color);
+  background-color: var(--paper-bg);
+  color: var(--text-color);
+  font-family: 'Caveat', cursive;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.texture-selector:focus {
+  outline: none;
+  border-color: #2196F3;
+  box-shadow: 0 0 0 2px rgba(33, 150, 243, 0.2);
+}
+
+/* ==========================================================================
+   #UTILITIES
+   ========================================================================== */
+
+/* Dark Mode Specific Styles
+   ========================================================================== */
+.dark-mode h1 {
+  color: white;
+}
+
+.dark-mode .nav-item.active {
+  background: #444;
+}
+
+.dark-mode .nav-item:hover {
+  background: #3a3a3a;
+}
+
+.dark-mode .paper {
+  background-color: var(--paper-bg);
+  box-shadow: 0 4px 6px var(--shadow-color);
+}
+
 /* Calendar Grid Styles */
 #calendar-grid-container {
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 20px auto 0;
+  padding: 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.calendar-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
-  margin-top: 20px;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  gap: 15px;
+}
+
+.calendar-grid-wrapper {
+  display: flex;
+
+  gap: 10px;
+}
+
+.calendar-day-labels {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-top: 15px;
+  padding-right: 10px;
+}
+
+.calendar-day-labels span {
+  height: 18px;
+  line-height: 18px;
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  text-align: right;
+  padding-right: 8px;
+  box-sizing: border-box;
 }
 
 .calendar-grid {
   display: grid;
-  grid-template-columns: repeat(53, 16px); /* 52-53 weeks in a year */
-  grid-template-rows: repeat(7, 16px);
-  grid-auto-flow: column;
-  grid-gap: 4px;
+  grid-template-columns: repeat(50, 18px);
+  grid-template-rows: repeat(7, 18px);
+  gap: 5px;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 10px;
+  border: 1px solid #e9ecef;
 }
 
 .calendar-day {
-  width: 16px;
-  height: 16px;
-  background-color: #ebedf0; /* Default gray for no activity */
-  border-radius: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  background-color: #e9ecef;
   position: relative;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 0px 2px black;
+
 }
 
-.calendar-day:hover .tooltip {
-  visibility: visible;
-  opacity: 1;
+.calendar-day:hover {
+  transform: scale(1.15);
+  z-index: 2;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+}
+
+/* Modern color palette */
+.calendar-day.color-level-0 { background-color: #f1f3f5; border: 1px solid #e9ecef; }
+.calendar-day.color-level-1 { background-color: #b2f2bb; border: 1px solid #8ce99a; }
+.calendar-day.color-level-2 { background-color: #69db7c; border: 1px solid #40c057; }
+.calendar-day.color-level-3 { background-color: #2f9e44; border: 1px solid #2b8a3e; }
+.calendar-day.color-level-4 { background-color: #1c7ed6; border: 1px solid #1971c2; }
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 15px;
+  padding: 8px 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  font-size: 12px;
+  color: #495057;
+  border: 1px solid #e9ecef;
+}
+
+.calendar-legend span {
+  margin: 0 4px;
+  font-weight: 500;
+  color: #343a40;
 }
 
 .tooltip {
   visibility: hidden;
   width: 180px;
-  background-color: #333;
+  background-color: #343a40;
   color: #fff;
   text-align: center;
   border-radius: 6px;
-  padding: 5px 0;
+  padding: 8px 12px;
   position: absolute;
-  z-index: 1;
-  bottom: 125%;
+  z-index: 10;
+  bottom: 130%;
   left: 50%;
-  margin-left: -90px;
+  transform: translateX(-50%);
   opacity: 0;
-  transition: opacity 0.3s;
-  font-size: 12px;
+  transition: all 0.2s ease;
+  font-size: 13px;
   pointer-events: none;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.4;
 }
 
 .tooltip::after {
@@ -98,12 +388,14 @@ body {
   margin-left: -5px;
   border-width: 5px;
   border-style: solid;
-  border-color: #333 transparent transparent transparent;
+  border-color: #343a40 transparent transparent transparent;
 }
 
-/* Color levels based on completion count */
-.color-level-0 { background-color: #ebedf0; } /* 0 tasks */
-.color-level-1 { background-color: #9be9a8; } /* 1-2 tasks */
+.calendar-day:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+  bottom: 140%;
+}
 .color-level-2 { background-color: #40c463; } /* 3-4 tasks */
 .color-level-3 { background-color: #30a14e; } /* 5-6 tasks */
 .color-level-4 { background-color: #216e39; } /* 7+ tasks */
@@ -144,8 +436,8 @@ body {
 
 .paper {
   position: relative;
+
   width: 90%;
-  max-width: 800px;
   background: white;
   padding: 30px;
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
